@@ -1,0 +1,38 @@
+.dashboard-container {
+  padding: 24px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  padding: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+
+  h3, h4 {
+    margin-top: 0;
+  }
+  
+  table {
+    width: 100%;
+    margin-top: 16px;
+  }
+}
+
+.producers-panel {
+  display: flex;
+  flex-direction: column;
+
+  .minimum-title {
+    margin-top: 24px;
+  }
+}

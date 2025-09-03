@@ -1,21 +1,23 @@
-
 <div class="movie-list-container">
   <h2>List movies</h2>
 
   <div class="filters-panel">
     <mat-form-field>
       <mat-label>Filter by year</mat-label>
-      <input matInput type="number" [(ngModel)]="filterYear" (keyup.enter)="fetchMovies()">
+      <input matInput type="number" [(ngModel)]="filterYear">
     </mat-form-field>
 
     <mat-form-field>
       <mat-label>Winner?</mat-label>
-      <mat-select [(ngModel)]="filterWinner" (selectionChange)="fetchMovies()">
+      <mat-select [(ngModel)]="filterWinner">
         <mat-option [value]="null">All</mat-option>
         <mat-option [value]="true">Yes</mat-option>
         <mat-option [value]="false">No</mat-option>
       </mat-select>
     </mat-form-field>
+
+    <button mat-raised-button color="primary" (click)="applyFilters()">Filter</button>
+    <button mat-raised-button color="warn" (click)="clearFilters()">Clear</button>
   </div>
 
   <table mat-table [dataSource]="movies">

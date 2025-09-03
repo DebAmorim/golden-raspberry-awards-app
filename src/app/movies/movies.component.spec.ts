@@ -27,11 +27,9 @@ describe('MoviesComponent', () => {
     totalElements: 2,
     totalPages: 1,
     number: 0,
-
   };
 
   beforeEach(async () => {
-
     apiServiceMock = {
       getMovies: jasmine.createSpy('getMovies').and.returnValue(of(mockPageResponse))
     };
@@ -47,10 +45,7 @@ describe('MoviesComponent', () => {
         MatInputModule,
         MatSelectModule
       ],
-      providers: [
-
-        { provide: ApiService, useValue: apiServiceMock }
-      ]
+      providers: [{ provide: ApiService, useValue: apiServiceMock }]
     }).compileComponents();
 
     fixture = TestBed.createComponent(MoviesComponent);
@@ -59,19 +54,16 @@ describe('MoviesComponent', () => {
   });
 
   it('should create', () => {
-
     expect(component).toBeTruthy();
   });
 
   it('should call fetchMovies on ngOnInit', () => {
-
     expect(apiServiceMock.getMovies).toHaveBeenCalledWith(0, 10, null, null);
     expect(component.movies).toEqual(mockMovies);
     expect(component.totalElements).toEqual(mockPageResponse.totalElements);
   });
 
   it('should update pagination onPageChange and fetch movies', () => {
-
     const pageEvent: PageEvent = {
       pageIndex: 1,
       pageSize: 20,
@@ -84,17 +76,47 @@ describe('MoviesComponent', () => {
     expect(apiServiceMock.getMovies).toHaveBeenCalledWith(1, 20, null, null);
   });
 
-  it('should filter movies by year and call fetchMovies', () => {
-
+  it('should apply filters and reset paginator', () => {
     component.filterYear = 2020;
+    component.filterWinner = true;
+
+    spyOn(component.paginator, 'firstPage');
+
+    component.applyFilters();
+
+    expect(component.pageNumber).toEqual(0);
+    expect(component.paginator.firstPage).toHaveBeenCalled();
+    expect(apiServiceMock.getMovies).toHaveBeenCalledWith(0, 10, 2020, true);
+  });
+
+  it('should clear filters and reset paginator', () => {
+    component.filterYear = 2020;
+    component.filterWinner = true;
+
+    spyOn(component.paginator, 'firstPage');
+
+    component.clearFilters();
+
+    expect(component.filterYear).toBeNull();
+    expect(component.filterWinner).toBeNull();
+    expect(component.pageNumber).toEqual(0);
+    expect(component.paginator.firstPage).toHaveBeenCalled();
+    expect(apiServiceMock.getMovies).toHaveBeenCalledWith(0, 10, null, null);
+  });
+
+  it('should filter movies by year only', () => {
+    component.filterYear = 2020;
+    component.filterWinner = null;
+
     component.fetchMovies();
 
     expect(apiServiceMock.getMovies).toHaveBeenCalledWith(0, 10, 2020, null);
   });
 
-  it('should filter movies by winner status and call fetchMovies', () => {
-
+  it('should filter movies by winner only', () => {
+    component.filterYear = null;
     component.filterWinner = true;
+
     component.fetchMovies();
 
     expect(apiServiceMock.getMovies).toHaveBeenCalledWith(0, 10, null, true);

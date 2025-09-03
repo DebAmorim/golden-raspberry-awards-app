@@ -21,7 +21,7 @@ import { SidebarComponent } from './shared/components/sidebar/sidebar.component'
     SidebarComponent
   ],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.scss'
+  styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
   title = 'golden-raspberry-awards-app';

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { RouterModule } from '@angular/router'; // Importe RouterModule
+import { RouterModule } from '@angular/router';
 import { MatListModule } from '@angular/material/list';
 
 @Component({
